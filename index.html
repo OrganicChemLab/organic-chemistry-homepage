@@ -184,8 +184,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
     <a class="btn ghost" href="https://www.xiaohongshu.com/user/profile/69af80840000000032026d78" target="_blank" rel="noopener">去小红书看 ↗</a>
   </div>
   <div class="stats reveal d3">
-    <div class="stat"><div class="num" data-count="20">20</div><div class="lab">期目录</div></div>
-    <div class="stat"><div class="num" data-count="10">10</div><div class="lab">期已发布直达</div></div>
+    <div class="stat"><div class="num" id="statTotal" data-count="11">11</div><div class="lab">期已发布目录</div></div>
+    <div class="stat"><div class="num" id="statPublished" data-count="11">11</div><div class="lab">期直达小红书</div></div>
     <div class="stat"><div class="num" data-count="7">7</div><div class="lab">本常看顶刊</div></div>
   </div>
 </header>
@@ -244,7 +244,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
   <div class="wrap">
     <p class="eyebrow reveal">视频目录</p>
     <h2 class="reveal">每一期，都能直达。</h2>
-    <p class="lede reveal d1">已发布期数可直接跳到小红书观看；待发布期数标注排期日期。DOI 均可点击回原文。</p>
+    <p class="lede reveal d1">目录只收录已发布的期数，每一期都可直接跳到小红书观看；新一期发布后会更新进来。DOI 均可点击回原文。</p>
 
     <div class="tools">
       <label class="search">
@@ -288,7 +288,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 <footer>
   <div class="wrap">
     <p><strong>有机顶刊可视化速报</strong> · 顶刊不对称合成与金属有机催化可视化速报</p>
-    <p>目录更新日期：2026-12-22。往期论文首次在线日期未记录，目录中如实标注；待发布期数以实际发布为准。</p>
+    <p>目录更新日期：2026-12-22。往期论文首次在线日期未记录，目录中如实标注；目录只显示已发布期数，新一期发布后再更新。</p>
     <p>本页为论文解读目录，论文原图许可需另行核对，文章开放获取不代表图片可改编或商用。</p>
   </div>
 </footer>
@@ -298,7 +298,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 /* ===== 目录数据：更新时只改这里 =====
    ep 期号 / title 主标题 / xhs 小红书标题（可空）/ journal 期刊
    date 首次在线日期 YYYY-MM-DD，未记录填 null
-   doi DOI / url 小红书直达链接，未发布填 null 并给 schedule 排期
+   doi DOI / url 小红书直达链接（目录只收录已发布期数，未发布的先不进数组）
    tags 展示标签 / cats 筛选分类（镍催化/钯催化/铜催化/磷手性/不对称催化） */
 const PROFILE = "https://www.xiaohongshu.com/user/profile/69af80840000000032026d78";
 const EPISODES = [
@@ -312,16 +312,7 @@ const EPISODES = [
   {ep:13, title:"Mn 催化选择性氢化烯烃、保留炔烃", xhs:"", journal:"Nature Catalysis", date:null, doi:"10.1038/s41929-026-01638-0", url:"https://www.xiaohongshu.com/explore/6b2503f6000000002802190d", tags:["锰催化","选择性氢化","烯烃"], cats:[]},
   {ep:21, title:"钯铜共催化合成三芳基甲烷", xhs:"铃木偶联2变3！钯铜联手一碳连建两键", journal:"Nature Communications", date:"2026-11-04", doi:"10.1038/s41467-026-79085-5", url:"https://www.xiaohongshu.com/explore/6b28ff46000000002903d39d", tags:["钯催化","铜催化","交叉偶联","卡宾"], cats:["钯催化","铜催化"]},
   {ep:22, title:"拟动态动力学拆分硫手性", xhs:"", journal:"JACS", date:"2026-12-11", doi:"10.1021/jacs.6c18087", url:"https://www.xiaohongshu.com/explore/6b294547000000000d030e7a", tags:["不对称催化","硫手性","动力学拆分"], cats:["不对称催化"]},
-  {ep:23, title:"铜催化构建磷手性中心", xhs:"", journal:"Nature Communications", date:"2026-10-21", doi:"10.1038/s41467-026-75855-3", url:"https://www.xiaohongshu.com/explore/6b2946600000000009018808", tags:["铜催化","磷手性","不对称催化"], cats:["铜催化","磷手性","不对称催化"]},
-  {ep:24, title:"钪磷协同炔烃变Z式烯烃", xhs:"", journal:"Nature Communications", date:"2026-12-20", doi:"10.1038/s41467-026-80847-4", url:null, schedule:"2026-12-22 20:00", tags:["钪催化","半加氢","炔烃"], cats:[]},
-  {ep:25, title:"钯催化芳基接阿尔法位", xhs:"", journal:"JACS", date:"2026-12-02", doi:"10.1021/jacs.6c13458", url:null, schedule:"2026-12-23 08:30", tags:["钯催化","不对称催化","氢芳基化"], cats:["钯催化","不对称催化"]},
-  {ep:26, title:"铜催化重排建相邻手性中心", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-15", doi:"10.1002/anie-26-26015", url:null, schedule:"2026-12-23 12:30", tags:["铜催化","不对称催化","重排反应"], cats:["铜催化","不对称催化"]},
-  {ep:27, title:"三种二甲苯汇成一种酮", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-20", doi:"10.1002/anie-26-24387", url:null, schedule:"2026-12-23 20:00", tags:["区域选择性","二甲苯","酰化"], cats:[]},
-  {ep:28, title:"液滴里苯酚主要对位硝化", xhs:"", journal:"Nature Communications", date:"2026-12-18", doi:"10.1038/s41467-026-81097-0", url:null, schedule:"2026-12-24 08:30", tags:["界面化学","苯酚","硝化"], cats:[]},
-  {ep:29, title:"连续流锂化钯偶联连双环", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-11-02", doi:"10.1002/anie.1323991", url:null, schedule:"2026-12-24 12:30", tags:["钯催化","连续流","交叉偶联"], cats:["钯催化"]},
-  {ep:30, title:"镍迁移偶联构建磷手性", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-08", doi:"10.1002/anie.8956751", url:null, schedule:"2026-12-24 20:00", tags:["镍催化","磷手性","碳磷键"], cats:["镍催化","磷手性","不对称催化"]},
-  {ep:31, title:"双镍协同接上叔丁基", xhs:"", journal:"Science", date:"2026-12-03", doi:"10.1126/science.aei5400", url:null, schedule:"2026-12-25 08:30", tags:["镍催化","交叉亲电偶联","自由基"], cats:["镍催化"]},
-  {ep:32, title:"镍催化二烯加成制手性酮", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-11-28", doi:"10.1002/anie.4156517", url:null, schedule:"2026-12-25 12:30", tags:["镍催化","不对称催化","共轭加成"], cats:["镍催化","不对称催化"]}
+  {ep:23, title:"铜催化构建磷手性中心", xhs:"", journal:"Nature Communications", date:"2026-10-21", doi:"10.1038/s41467-026-75855-3", url:"https://www.xiaohongshu.com/explore/6b2946600000000009018808", tags:["铜催化","磷手性","不对称催化"], cats:["铜催化","磷手性","不对称催化"]}
 ];
 const CATS = ["全部","镍催化","钯催化","铜催化","磷手性","不对称催化"];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -402,6 +393,10 @@ function render(animate){
 $("#q").addEventListener("input", () => render(false));
 $("#sort").addEventListener("change", () => render(true));
 render(false);
+
+/* 首屏统计由目录数据动态计算 */
+$("#statTotal").dataset.count = EPISODES.length;
+$("#statPublished").dataset.count = EPISODES.filter(e => e.url).length;
 
 /* reveal on scroll, with hard fallback so nothing stays blank */
 (function(){
