@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有机顶刊可视化速报</title>
+<meta name="description" content="顶刊不对称合成与金属有机催化可视化速报：用原图和数据讲清最新有机化学顶刊论文。">
+<style>
+:root{
+  --ink:#1d1d1f; --muted:#6e6e73; --bg:#fff; --soft:#f5f5f7; --dark:#000;
+  --accent:#0066cc; --accent2:#2997ff; --line:rgba(0,0,0,.08);
+  --radius:20px; --max:1120px;
+  --ease:cubic-bezier(.28,.11,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:#b9d9fb}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,251,253,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);transition:background .4s var(--ease)}
+nav .in{max-width:var(--max);margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:28px}
+nav .brand{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+nav .links{display:flex;gap:26px;margin-left:auto}
+nav .links a{color:rgba(29,29,31,.82);font-size:13px}
+nav .links a:hover{color:#000;text-decoration:none}
+@media(max-width:720px){nav .links{gap:16px}nav .links a:nth-child(2){display:none}}
+
+/* ---------- layout ---------- */
+section{padding:120px 22px}
+.wrap{max-width:var(--max);margin:0 auto}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(34px,5.2vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
+.lede{font-size:clamp(18px,2.4vw,23px);color:var(--muted);max-width:760px;font-weight:500}
+.dark{background:var(--dark);color:#f5f5f7}
+.dark .lede{color:#a1a1a6}
+.soft{background:var(--soft)}
+
+/* reveal: content visible by default; JS arms animation only when safe */
+.reveal{opacity:1;transform:none}
+html.armed .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.armed .reveal.in{opacity:1;transform:none}
+html.armed .reveal.d1{transition-delay:.08s}
+html.armed .reveal.d2{transition-delay:.16s}
+html.armed .reveal.d3{transition-delay:.24s}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:150px 22px 110px;position:relative;background:linear-gradient(180deg,#fbfbfd 0%,#f5f5f7 100%);overflow:hidden}
+.hero .mol{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;will-change:transform}
+.hero .mol svg{width:min(920px,140vw);opacity:.5}
+.hero>*:not(.mol){position:relative;z-index:1}
+.hero .kicker{font-size:clamp(15px,2vw,19px);font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:18px}
+.hero h1{font-size:clamp(46px,9vw,104px);line-height:1.04;font-weight:800;letter-spacing:-.015em;background:linear-gradient(120deg,#1d1d1f 20%,#3a5f8a 55%,#1d1d1f 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero .sub{margin-top:26px;font-size:clamp(19px,3vw,28px);color:var(--muted);font-weight:600;max-width:820px}
+.hero .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;padding:13px 26px;border-radius:980px;border:0;cursor:pointer;transition:transform .18s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:#0077ed;text-decoration:none;box-shadow:0 8px 24px rgba(0,102,204,.28)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px rgba(0,102,204,.55)}
+.btn.ghost:hover{background:rgba(0,102,204,.07);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.hero .stats{margin-top:64px;display:flex;gap:clamp(28px,7vw,84px);flex-wrap:wrap;justify-content:center}
+.stat .num{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+.stat .lab{font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+
+/* ---------- cards / grids ---------- */
+.grid{display:grid;gap:18px;margin-top:56px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:var(--radius);padding:34px 30px;box-shadow:0 4px 24px rgba(0,0,0,.05);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.10)}
+.dark .card{background:#161617;box-shadow:none}
+.card h3{font-size:23px;font-weight:750;margin-bottom:10px;letter-spacing:-.005em}
+.card p{color:var(--muted);font-size:16px}
+.dark .card p{color:#a1a1a6}
+.card .tag-ic{width:44px;height:44px;margin-bottom:18px}
+.step-no{font-size:15px;font-weight:800;color:var(--accent2);letter-spacing:.12em;margin-bottom:14px}
+.journals{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.journals span{font-size:clamp(16px,2.2vw,21px);font-weight:700;padding:12px 22px;border-radius:980px;background:#fff;box-shadow:0 3px 16px rgba(0,0,0,.05);transition:transform .35s var(--ease)}
+.journals span:hover{transform:translateY(-3px) scale(1.03)}
+
+/* ---------- catalog ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:48px 0 8px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 3px 16px rgba(0,0,0,.05)}
+.search svg{flex:none;opacity:.45}
+.search input{border:0;outline:0;font:inherit;font-size:16px;width:100%;background:transparent;color:var(--ink)}
+select{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:#fff;border:0;border-radius:14px;padding:13px 16px;box-shadow:0 3px 16px rgba(0,0,0,.05);cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 6px}
+.chip{font:inherit;font-size:14.5px;font-weight:600;padding:8px 17px;border-radius:980px;border:0;background:#e8e8ed;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .15s var(--ease)}
+.chip:hover{background:#dcdce2}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--ink);color:#fff}
+.count{font-size:14.5px;color:var(--muted);font-weight:600;margin:14px 2px 20px}
+.ep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:860px){.ep-grid{grid-template-columns:1fr}}
+.ep{background:#fff;border-radius:var(--radius);padding:28px 28px 24px;box-shadow:0 4px 24px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),opacity .35s var(--ease)}
+.ep:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.10)}
+.ep.fade{opacity:0;transform:translateY(14px)}
+.ep .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ep .no{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.ep .badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:980px;background:#e6f4ea;color:#137333}
+.ep .badge.wait{background:#fef3e2;color:#b25e09}
+.ep h3{font-size:21.5px;font-weight:750;line-height:1.3;letter-spacing:-.005em}
+.ep h3 a{color:var(--ink)}
+.ep h3 a:hover{color:var(--accent);text-decoration:none}
+.ep .xhs{color:var(--muted);font-size:15px}
+.ep .meta{font-size:14.5px;color:var(--muted)}
+.ep .meta .j{font-weight:700;color:#3a3a3c}
+.ep .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.ep .tags span{font-size:12.5px;font-weight:600;color:#515154;background:var(--soft);padding:4px 11px;border-radius:980px}
+.ep .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.ep .doi{font-size:13.5px;word-break:break-all}
+.ep .watch{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap;transition:transform .15s var(--ease)}
+.ep .watch:active{transform:scale(.95)}
+.empty{display:none;text-align:center;color:var(--muted);font-size:17px;padding:70px 0;font-weight:600}
+
+/* ---------- platform / footer ---------- */
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+@media(max-width:860px){.plat{grid-template-columns:1fr}}
+.plat .card{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.plat .btn{margin-top:20px}
+.copy-note{font-size:13.5px;color:var(--muted);margin-top:10px;min-height:1.4em}
+footer{background:var(--soft);padding:56px 22px 64px;color:var(--muted);font-size:13.5px}
+footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:8px}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html.armed .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#top">有机顶刊可视化速报</a>
+    <div class="links">
+      <a href="#focus">关注方向</a>
+      <a href="#method">讲述方法</a>
+      <a href="#catalog">视频目录</a>
+      <a href="#platform">平台入口</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="mol" id="mol" aria-hidden="true">
+    <svg viewBox="0 0 900 560" fill="none" stroke="#8fb6dd" stroke-width="2.5" stroke-linecap="round">
+      <!-- original molecule / catalytic-cycle line art -->
+      <circle cx="450" cy="280" r="150" stroke-dasharray="3 10" opacity=".65"/>
+      <circle cx="450" cy="280" r="96" stroke-dasharray="3 8" opacity=".45"/>
+      <g stroke="#5b8fc4">
+        <path d="M450 130 L450 196"/><path d="M580 205 L523 238"/><path d="M580 355 L523 322"/>
+        <path d="M450 430 L450 364"/><path d="M320 355 L377 322"/><path d="M320 205 L377 238"/>
+      </g>
+      <g fill="#fff" stroke="#5b8fc4">
+        <circle cx="450" cy="280" r="34"/>
+        <circle cx="450" cy="130" r="17"/><circle cx="580" cy="205" r="17"/><circle cx="580" cy="355" r="17"/>
+        <circle cx="450" cy="430" r="17"/><circle cx="320" cy="355" r="17"/><circle cx="320" cy="205" r="17"/>
+      </g>
+      <text x="450" y="289" text-anchor="middle" font-size="24" font-weight="700" fill="#2f5d8a" stroke="none">M</text>
+      <g font-size="15" font-weight="700" fill="#2f5d8a" stroke="none" text-anchor="middle">
+        <text x="450" y="136">P</text><text x="580" y="211">C</text><text x="580" y="361">N</text>
+        <text x="450" y="436">S</text><text x="320" y="361">O</text><text x="320" y="211">B</text>
+      </g>
+      <g stroke="#a9c8e6" opacity=".8">
+        <path d="M120 470 L180 435 L240 470 L300 435"/>
+        <path d="M600 125 L660 90 L720 125 L780 90"/>
+        <circle cx="120" cy="470" r="7" fill="#fff"/><circle cx="240" cy="470" r="7" fill="#fff"/>
+        <circle cx="660" cy="90" r="7" fill="#fff"/><circle cx="780" cy="90" r="7" fill="#fff"/>
+      </g>
+      <path d="M585 150 A165 165 0 0 1 620 300" stroke="#5b8fc4" stroke-width="3"/>
+      <path d="M620 300 l-14 -4 l6 15 z" fill="#5b8fc4" stroke="none"/>
+    </svg>
+  </div>
+  <p class="kicker reveal">顶刊 · 不对称合成 · 金属有机催化</p>
+  <h1 class="reveal d1">有机顶刊<br>可视化速报</h1>
+  <p class="sub reveal d2">把最新顶刊论文，讲成看得懂的几分钟。<br>原来哪里难、这篇怎么解决、原图和数据凭什么支持。</p>
+  <div class="cta reveal d3">
+    <a class="btn" href="#catalog">浏览视频目录</a>
+    <a class="btn ghost" href="https://www.xiaohongshu.com/user/profile/69af80840000000032026d78" target="_blank" rel="noopener">去小红书看 ↗</a>
+  </div>
+  <div class="stats reveal d3">
+    <div class="stat"><div class="num" data-count="20">20</div><div class="lab">期目录</div></div>
+    <div class="stat"><div class="num" data-count="10">10</div><div class="lab">期已发布直达</div></div>
+    <div class="stat"><div class="num" data-count="7">7</div><div class="lab">本常看顶刊</div></div>
+  </div>
+</header>
+
+<section id="focus">
+  <div class="wrap">
+    <p class="eyebrow reveal">关注方向</p>
+    <h2 class="reveal">盯住手性，<br>和让它发生的催化剂。</h2>
+    <p class="lede reveal d1">以不对称有机合成与金属有机催化为主线，尤其关注镍、钯、铜、铱催化，配体如何控制选择性，以及机理证据是否站得住。</p>
+    <div class="grid g3">
+      <div class="card reveal">
+        <svg class="tag-ic" viewBox="0 0 48 48" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="7"/><path d="M24 4v9M41 14l-8 5M41 34l-8-5M24 44v-9M7 34l8-5M7 14l8 5"/></svg>
+        <h3>金属催化</h3>
+        <p>Ni / Pd / Cu / Ir 催化的交叉偶联、交叉亲电偶联、链行走与自由基捕获，看金属与配体如何分工。</p>
+      </div>
+      <div class="card reveal d1">
+        <svg class="tag-ic" viewBox="0 0 48 48" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linecap="round"><path d="M14 40V16l10-8 10 8v24"/><path d="M14 28h20"/><circle cx="24" cy="34" r="2.6" fill="#0066cc"/></svg>
+        <h3>手性中心构建</h3>
+        <p>碳、磷、硫手性中心的不对称构建，包括 C–P 成键与 P / S 手性，讲清选择性从哪一步来。</p>
+      </div>
+      <div class="card reveal d2">
+        <svg class="tag-ic" viewBox="0 0 48 48" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linecap="round"><path d="M8 38c8-16 12-24 16-24s8 8 16 24"/><path d="M8 38h32"/><circle cx="24" cy="14" r="3"/></svg>
+        <h3>C–H 与氢官能团化</h3>
+        <p>C–H 官能团化、氢官能团化与迁移策略，关注区域、立体选择性的控制手段与底物边界。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <p class="eyebrow reveal">常看期刊</p>
+    <h2 class="reveal">只挑顶刊原创研究。</h2>
+    <p class="lede reveal d1">按出版社首次在线发表日期追最新，不凑数、不讲综述；每期保留 DOI，方便回原文核对。</p>
+    <div class="journals reveal d2">
+      <span>Nature</span><span>Science</span><span>Nature Chemistry</span><span>Nature Catalysis</span>
+      <span>Nature Communications</span><span>JACS</span><span>Angewandte Chemie</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="method">
+  <div class="wrap">
+    <p class="eyebrow reveal">讲述方法</p>
+    <h2 class="reveal">三步，讲清一篇论文。</h2>
+    <p class="lede reveal d1">区分直接观察、计算支持与作者提出的机理——实验能证明什么、不能证明什么，都说清。</p>
+    <div class="grid g3">
+      <div class="card reveal"><div class="step-no">01</div><h3>原来哪里难</h3><p>先点研究问题：旧方法卡在哪一步，为什么产率、选择性或底物范围上不去。</p></div>
+      <div class="card reveal d1"><div class="step-no">02</div><h3>这篇怎么解决</h3><p>催化剂、配体与条件怎么设计，关键对照实验如何一步步排除其他解释。</p></div>
+      <div class="card reveal d2"><div class="step-no">03</div><h3>凭什么支持</h3><p>回到原图与数据：产率、ee、标记实验与计算，哪些是证据，哪些仍是模型。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="catalog">
+  <div class="wrap">
+    <p class="eyebrow reveal">视频目录</p>
+    <h2 class="reveal">每一期，都能直达。</h2>
+    <p class="lede reveal d1">已发布期数可直接跳到小红书观看；待发布期数标注排期日期。DOI 均可点击回原文。</p>
+
+    <div class="tools">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜索标题、期刊、DOI、标签…" aria-label="搜索目录">
+      </label>
+      <select id="sort" aria-label="排序方式">
+        <option value="ep-desc">期号：新 → 旧</option>
+        <option value="ep-asc">期号：旧 → 新</option>
+        <option value="date-desc">首次在线：新 → 旧</option>
+        <option value="date-asc">首次在线：旧 → 新</option>
+      </select>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="分类筛选"></div>
+    <p class="count" id="count"></p>
+    <div class="ep-grid" id="grid"></div>
+    <p class="empty" id="empty">没有符合条件的期数，换个关键词试试。</p>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <p class="eyebrow reveal">平台入口</p>
+    <h2 class="reveal">在你常用的地方看。</h2>
+    <div class="plat">
+      <div class="card reveal">
+        <h3>小红书</h3>
+        <p>「有机顶刊可视化速报」——目录中的已发布期数均可直达对应笔记。</p>
+        <a class="btn" href="https://www.xiaohongshu.com/user/profile/69af80840000000032026d78" target="_blank" rel="noopener">打开小红书主页 ↗</a>
+      </div>
+      <div class="card reveal d1">
+        <h3>微信视频号</h3>
+        <p>同名账号「有机顶刊可视化速报」，在微信视频号搜索即可找到。</p>
+        <button class="btn ghost" id="copyName" type="button">复制账号名</button>
+        <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>有机顶刊可视化速报</strong> · 顶刊不对称合成与金属有机催化可视化速报</p>
+    <p>目录更新日期：2026-12-22。往期论文首次在线日期未记录，目录中如实标注；待发布期数以实际发布为准。</p>
+    <p>本页为论文解读目录，论文原图许可需另行核对，文章开放获取不代表图片可改编或商用。</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===== 目录数据：更新时只改这里 =====
+   ep 期号 / title 主标题 / xhs 小红书标题（可空）/ journal 期刊
+   date 首次在线日期 YYYY-MM-DD，未记录填 null
+   doi DOI / url 小红书直达链接，未发布填 null 并给 schedule 排期
+   tags 展示标签 / cats 筛选分类（镍催化/钯催化/铜催化/磷手性/不对称催化） */
+const PROFILE = "https://www.xiaohongshu.com/user/profile/69af80840000000032026d78";
+const EPISODES = [
+  {ep:1,  title:"手性氧铵催化不对称 C–H 氧化制内酰胺", xhs:"耐水氧冲公斤级！林松Doyle发顶刊", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-026-02296-2", url:"https://www.xiaohongshu.com/explore/6b2671b6000000000b03af7d", tags:["不对称催化","C–H氧化","内酰胺"], cats:["不对称催化"]},
+  {ep:2,  title:"羧酸脱羧生成烷基噻蒽盐，用于 C–C/C–N/C–O 成键", xhs:"两个拥挤的碳，怎么接在一起？", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-026-02323-2", url:"https://www.xiaohongshu.com/explore/6b24ae52000000002903cf96", tags:["脱羧","噻蒽盐","成键反应"], cats:[]},
+  {ep:3,  title:"Cu(I) 催化烯丙基化构建 P 手性膦酸酯", xhs:"铜催化成键，磷上的氧哪来的？", journal:"Nature Communications", date:null, doi:"10.1038/s41467-026-79983-8", url:"https://www.xiaohongshu.com/explore/6b24b740000000000c00fffb", tags:["铜催化","磷手性","不对称催化","烯丙基化"], cats:["铜催化","磷手性","不对称催化"]},
+  {ep:4,  title:"有机钴调控自由基聚合立构与 PMMA 玻璃化温度", xhs:"同样是有机玻璃，为什么更晚变软？", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-026-02295-3", url:"https://www.xiaohongshu.com/explore/6b24bfe5000000000c00ec17", tags:["钴催化","自由基聚合","PMMA"], cats:[]},
+  {ep:5,  title:"Pd/Fe 接力延长碳链并再生 C–B 键", xhs:"碳链加两个碳，硼接头怎么回来？", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-026-02318-z", url:"https://www.xiaohongshu.com/explore/6b24c231000000000c00f7ca", tags:["钯催化","铁催化","接力催化","C–B键"], cats:["钯催化"]},
+  {ep:6,  title:"手性双铑卡宾转移与不对称环丙烷化", xhs:"做三元碳环，怎么选左手还是右手？", journal:"Nature Communications", date:null, doi:"10.1038/s41467-026-79945-0", url:"https://www.xiaohongshu.com/explore/6b24c2f5000000001203f0a0", tags:["铑催化","不对称催化","卡宾转移","环丙烷化"], cats:["不对称催化"]},
+  {ep:10, title:"P450 立体选择性氧化烯烃制手性醇", xhs:"改3个氨基酸，自由基水合冲上99%ee", journal:"Nature Catalysis", date:null, doi:"10.1038/s41929-026-01639-z", url:"https://www.xiaohongshu.com/explore/6b251ce5000000002a00749c", tags:["酶催化","不对称催化","烯烃氧化"], cats:["不对称催化"]},
+  {ep:13, title:"Mn 催化选择性氢化烯烃、保留炔烃", xhs:"", journal:"Nature Catalysis", date:null, doi:"10.1038/s41929-026-01638-0", url:"https://www.xiaohongshu.com/explore/6b2503f6000000002802190d", tags:["锰催化","选择性氢化","烯烃"], cats:[]},
+  {ep:21, title:"钯铜共催化合成三芳基甲烷", xhs:"铃木偶联2变3！钯铜联手一碳连建两键", journal:"Nature Communications", date:"2026-11-04", doi:"10.1038/s41467-026-79085-5", url:"https://www.xiaohongshu.com/explore/6b28ff46000000002903d39d", tags:["钯催化","铜催化","交叉偶联","卡宾"], cats:["钯催化","铜催化"]},
+  {ep:22, title:"拟动态动力学拆分硫手性", xhs:"", journal:"JACS", date:"2026-12-11", doi:"10.1021/jacs.6c18087", url:"https://www.xiaohongshu.com/explore/6b294547000000000d030e7a", tags:["不对称催化","硫手性","动力学拆分"], cats:["不对称催化"]},
+  {ep:23, title:"铜催化构建磷手性中心", xhs:"", journal:"Nature Communications", date:"2026-10-21", doi:"10.1038/s41467-026-75855-3", url:null, schedule:"2026-12-22 12:30", tags:["铜催化","磷手性","不对称催化"], cats:["铜催化","磷手性","不对称催化"]},
+  {ep:24, title:"钪磷协同炔烃变Z式烯烃", xhs:"", journal:"Nature Communications", date:"2026-12-20", doi:"10.1038/s41467-026-80847-4", url:null, schedule:"2026-12-22 20:00", tags:["钪催化","半加氢","炔烃"], cats:[]},
+  {ep:25, title:"钯催化芳基接阿尔法位", xhs:"", journal:"JACS", date:"2026-12-02", doi:"10.1021/jacs.6c13458", url:null, schedule:"2026-12-23 08:30", tags:["钯催化","不对称催化","氢芳基化"], cats:["钯催化","不对称催化"]},
+  {ep:26, title:"铜催化重排建相邻手性中心", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-15", doi:"10.1002/anie-26-26015", url:null, schedule:"2026-12-23 12:30", tags:["铜催化","不对称催化","重排反应"], cats:["铜催化","不对称催化"]},
+  {ep:27, title:"三种二甲苯汇成一种酮", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-20", doi:"10.1002/anie-26-24387", url:null, schedule:"2026-12-23 20:00", tags:["区域选择性","二甲苯","酰化"], cats:[]},
+  {ep:28, title:"液滴里苯酚主要对位硝化", xhs:"", journal:"Nature Communications", date:"2026-12-18", doi:"10.1038/s41467-026-81097-0", url:null, schedule:"2026-12-24 08:30", tags:["界面化学","苯酚","硝化"], cats:[]},
+  {ep:29, title:"连续流锂化钯偶联连双环", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-11-02", doi:"10.1002/anie.1323991", url:null, schedule:"2026-12-24 12:30", tags:["钯催化","连续流","交叉偶联"], cats:["钯催化"]},
+  {ep:30, title:"镍迁移偶联构建磷手性", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-12-08", doi:"10.1002/anie.8956751", url:null, schedule:"2026-12-24 20:00", tags:["镍催化","磷手性","碳磷键"], cats:["镍催化","磷手性","不对称催化"]},
+  {ep:31, title:"双镍协同接上叔丁基", xhs:"", journal:"Science", date:"2026-12-03", doi:"10.1126/science.aei5400", url:null, schedule:"2026-12-25 08:30", tags:["镍催化","交叉亲电偶联","自由基"], cats:["镍催化"]},
+  {ep:32, title:"镍催化二烯加成制手性酮", xhs:"", journal:"Angewandte Chemie International Edition", date:"2026-11-28", doi:"10.1002/anie.4156517", url:null, schedule:"2026-12-25 12:30", tags:["镍催化","不对称催化","共轭加成"], cats:["镍催化","不对称催化"]}
+];
+const CATS = ["全部","镍催化","钯催化","铜催化","磷手性","不对称催化"];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let activeCat = "全部";
+
+/* filters */
+const filtersEl = $("#filters");
+CATS.forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (c === activeCat ? " on" : ""); b.textContent = c;
+  b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+  b.addEventListener("click", () => {
+    activeCat = c;
+    filtersEl.querySelectorAll(".chip").forEach(x => {
+      const on = x.textContent === c;
+      x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render(true);
+  });
+  filtersEl.appendChild(b);
+});
+
+function cardHTML(e){
+  const published = !!e.url;
+  const link = published ? e.url : PROFILE;
+  const badge = published
+    ? '<span class="badge">已发布</span>'
+    : '<span class="badge wait">待发布 · ' + esc(e.schedule || "") + '</span>';
+  const dateTxt = e.date ? "首次在线 " + e.date : "首次在线日期未记录";
+  return '<article class="ep">' +
+    '<div class="top"><span class="no">EP' + String(e.ep).padStart(2,"0") + '</span>' + badge + '</div>' +
+    '<h3><a href="' + link + '" target="_blank" rel="noopener">' + esc(e.title) + '</a></h3>' +
+    (e.xhs ? '<p class="xhs">小红书标题：' + esc(e.xhs) + '</p>' : '') +
+    '<p class="meta"><span class="j">' + esc(e.journal) + '</span> · ' + dateTxt + '</p>' +
+    '<div class="tags">' + e.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</div>' +
+    '<div class="foot"><a class="doi" href="https://doi.org/' + esc(e.doi) + '" target="_blank" rel="noopener">DOI: ' + esc(e.doi) + '</a>' +
+    '<a class="watch" href="' + link + '" target="_blank" rel="noopener">' + (published ? "在小红书观看 ↗" : "去账号主页 ↗") + '</a></div>' +
+  '</article>';
+}
+
+function render(animate){
+  const q = $("#q").value.trim().toLowerCase();
+  const sort = $("#sort").value;
+  let list = EPISODES.filter(e => {
+    if (activeCat !== "全部" && !e.cats.includes(activeCat)) return false;
+    if (!q) return true;
+    const hay = [e.title, e.xhs, e.journal, e.doi, "ep" + e.ep, ...e.tags].join(" ").toLowerCase();
+    return q.split(/\s+/).every(w => hay.includes(w));
+  });
+  const byDate = dir => (a,b) => {
+    if (!a.date && !b.date) return b.ep - a.ep;
+    if (!a.date) return 1;            /* 未记录日期永远排在有日期之后 */
+    if (!b.date) return -1;
+    return dir * (a.date < b.date ? -1 : a.date > b.date ? 1 : b.ep - a.ep);
+  };
+  if (sort === "ep-desc") list.sort((a,b) => b.ep - a.ep);
+  else if (sort === "ep-asc") list.sort((a,b) => a.ep - b.ep);
+  else if (sort === "date-desc") list.sort(byDate(-1));
+  else list.sort(byDate(1));
+
+  const grid = $("#grid");
+  grid.innerHTML = list.map(cardHTML).join("");
+  $("#empty").style.display = list.length ? "none" : "block";
+  $("#count").textContent = "显示 " + list.length + " / " + EPISODES.length + " 期" +
+    (activeCat !== "全部" ? " · " + activeCat : "") + (q ? " · 搜索「" + $("#q").value.trim() + "」" : "");
+  if (animate && !reduced){
+    grid.querySelectorAll(".ep").forEach((el,i) => {
+      el.classList.add("fade");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.transitionDelay = Math.min(i,8) * 45 + "ms";
+        el.classList.remove("fade");
+      }));
+    });
+  }
+}
+$("#q").addEventListener("input", () => render(false));
+$("#sort").addEventListener("change", () => render(true));
+render(false);
+
+/* reveal on scroll, with hard fallback so nothing stays blank */
+(function(){
+  const els = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) return; /* stays visible */
+  document.documentElement.classList.add("armed");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add("in")), 3000); /* 兜底显现 */
+})();
+
+/* hero parallax + count-up */
+(function(){
+  const mol = $("#mol");
+  if (!reduced && mol){
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, innerHeight);
+        mol.style.transform = "translateY(" + (y * .16) + "px) scale(" + (1 + y * .00012) + ")";
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const target = +el.dataset.count;
+    if (reduced) { el.textContent = target; return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+})();
+
+/* copy WeChat Channels account name */
+$("#copyName").addEventListener("click", async () => {
+  const note = $("#copyNote");
+  try {
+    await navigator.clipboard.writeText("有机顶刊可视化速报");
+    note.textContent = "已复制，去微信视频号搜索粘贴即可。";
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = "有机顶刊可视化速报"; document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); note.textContent = "已复制，去微信视频号搜索粘贴即可。"; }
+    catch (e) { note.textContent = "复制失败，请手动搜索「有机顶刊可视化速报」。"; }
+    ta.remove();
+  }
+});
+</script>
+</body>
+</html>
