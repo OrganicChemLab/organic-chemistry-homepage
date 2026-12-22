@@ -184,8 +184,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
     <a class="btn ghost" href="https://www.xiaohongshu.com/user/profile/69af80840000000032026d78" target="_blank" rel="noopener">去小红书看 ↗</a>
   </div>
   <div class="stats reveal d3">
-    <div class="stat"><div class="num" id="statTotal" data-count="11">11</div><div class="lab">期已发布目录</div></div>
-    <div class="stat"><div class="num" id="statPublished" data-count="11">11</div><div class="lab">期直达小红书</div></div>
+    <div class="stat"><div class="num" id="statTotal" data-count="24">24</div><div class="lab">条已发布目录</div></div>
+    <div class="stat"><div class="num" id="statPublished" data-count="24">24</div><div class="lab">条直达小红书</div></div>
     <div class="stat"><div class="num" data-count="7">7</div><div class="lab">本常看顶刊</div></div>
   </div>
 </header>
@@ -243,8 +243,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 <section class="soft" id="catalog">
   <div class="wrap">
     <p class="eyebrow reveal">视频目录</p>
-    <h2 class="reveal">每一期，都能直达。</h2>
-    <p class="lede reveal d1">目录只收录已发布的期数，每一期都可直接跳到小红书观看；新一期发布后会更新进来。DOI 均可点击回原文。</p>
+    <h2 class="reveal">每一条，都能直达。</h2>
+    <p class="lede reveal d1">目录只收录已发布的视频，每一条都可直接跳到小红书观看；新一期发布后会更新进来。有 DOI 的可点击回原文。</p>
 
     <div class="tools">
       <label class="search">
@@ -261,7 +261,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
     <div class="filters" id="filters" role="group" aria-label="分类筛选"></div>
     <p class="count" id="count"></p>
     <div class="ep-grid" id="grid"></div>
-    <p class="empty" id="empty">没有符合条件的期数，换个关键词试试。</p>
+    <p class="empty" id="empty">没有符合条件的视频，换个关键词试试。</p>
   </div>
 </section>
 
@@ -272,7 +272,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
     <div class="plat">
       <div class="card reveal">
         <h3>小红书</h3>
-        <p>「有机顶刊可视化速报」——目录中的已发布期数均可直达对应笔记。</p>
+        <p>「有机顶刊可视化速报」——目录中的已发布视频均可直达对应笔记。</p>
         <a class="btn" href="https://www.xiaohongshu.com/user/profile/69af80840000000032026d78" target="_blank" rel="noopener">打开小红书主页 ↗</a>
       </div>
       <div class="card reveal d1">
@@ -288,7 +288,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 <footer>
   <div class="wrap">
     <p><strong>有机顶刊可视化速报</strong> · 顶刊不对称合成与金属有机催化可视化速报</p>
-    <p>目录更新日期：2026-12-22。往期论文首次在线日期未记录，目录中如实标注；目录只显示已发布期数，新一期发布后再更新。</p>
+    <p>目录更新日期：2026-12-22。往期论文首次在线日期未记录，目录中如实标注；目录只显示已发布视频（含无编号往期），新一期发布后再更新。</p>
     <p>本页为论文解读目录，论文原图许可需另行核对，文章开放获取不代表图片可改编或商用。</p>
   </div>
 </footer>
@@ -296,7 +296,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 <script>
 "use strict";
 /* ===== 目录数据：更新时只改这里 =====
-   ep 期号 / title 主标题 / xhs 小红书标题（可空）/ journal 期刊
+   ep 期号（无编号往期填 null，卡片显示「往期」）/ title 主标题 / xhs 小红书标题（可空）/ journal 期刊
    date 首次在线日期 YYYY-MM-DD，未记录填 null
    doi DOI / url 小红书直达链接（目录只收录已发布期数，未发布的先不进数组）
    tags 展示标签 / cats 筛选分类（镍催化/钯催化/铜催化/磷手性/不对称催化） */
@@ -312,7 +312,20 @@ const EPISODES = [
   {ep:13, title:"Mn 催化选择性氢化烯烃、保留炔烃", xhs:"", journal:"Nature Catalysis", date:null, doi:"10.1038/s41929-026-01638-0", url:"https://www.xiaohongshu.com/explore/6b2503f6000000002802190d", tags:["锰催化","选择性氢化","烯烃"], cats:[]},
   {ep:21, title:"钯铜共催化合成三芳基甲烷", xhs:"铃木偶联2变3！钯铜联手一碳连建两键", journal:"Nature Communications", date:"2026-11-04", doi:"10.1038/s41467-026-79085-5", url:"https://www.xiaohongshu.com/explore/6b28ff46000000002903d39d", tags:["钯催化","铜催化","交叉偶联","卡宾"], cats:["钯催化","铜催化"]},
   {ep:22, title:"拟动态动力学拆分硫手性", xhs:"", journal:"JACS", date:"2026-12-11", doi:"10.1021/jacs.6c18087", url:"https://www.xiaohongshu.com/explore/6b294547000000000d030e7a", tags:["不对称催化","硫手性","动力学拆分"], cats:["不对称催化"]},
-  {ep:23, title:"铜催化构建磷手性中心", xhs:"", journal:"Nature Communications", date:"2026-10-21", doi:"10.1038/s41467-026-75855-3", url:"https://www.xiaohongshu.com/explore/6b2946600000000009018808", tags:["铜催化","磷手性","不对称催化"], cats:["铜催化","磷手性","不对称催化"]}
+  {ep:23, title:"铜催化构建磷手性中心", xhs:"", journal:"Nature Communications", date:"2026-10-21", doi:"10.1038/s41467-026-75855-3", url:"https://www.xiaohongshu.com/explore/6b2946600000000009018808", tags:["铜催化","磷手性","不对称催化"], cats:["铜催化","磷手性","不对称催化"]},
+  {ep:null, title:"双核铑只是前体，单核铑才是活性物种", xhs:"加的双核铑，干活的竟是单核？NC大反转", journal:"Nature Communications", date:"2026-12-19", doi:"10.1038/s41467-026-80536-2", url:"https://www.xiaohongshu.com/explore/6b27f91a000000002a00cf10", tags:["铑催化","活性物种"], cats:[]},
+  {ep:null, title:"钴、铁分工，做出同一醇的四种立体异构体", xhs:"告别贵金属！钴铁双催化通吃4种构型！", journal:"JACS", date:"2026-12-10", doi:"10.1021/jacs.6c22021", url:"https://www.xiaohongshu.com/explore/6b289a61000000002903ceb8", tags:["钴催化","铁催化","不对称催化"], cats:["不对称催化"]},
+  {ep:null, title:"Suzuki 偶联的选择性为何反常？", xhs:"Suzuki选择性反常？真凶是双膦氧化", journal:"JACS", date:"2026-12-07", doi:"10.1021/jacs.6c16859", url:"https://www.xiaohongshu.com/explore/6b2899b7000000000d03931e", tags:["钯催化","Suzuki偶联","配体"], cats:["钯催化"]},
+  {ep:null, title:"两个瞬态自由基精准牵手", xhs:"两个瞬态自由基精准牵手？电化学破局！", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-026-02237-z", url:"https://www.xiaohongshu.com/explore/6b27f52a000000002a0044d9", tags:["自由基","电化学"], cats:[]},
+  {ep:null, title:"钯催化「配体接力」，把消旋联芳基变成富集的轴手性产物", xhs:"配体接力！攻克联芳烃DyKAT难题", journal:"Angewandte Chemie Int. Ed.", date:"2026-12-11", doi:"10.1002/anie.9542805", url:"https://www.xiaohongshu.com/explore/6b27eae5000000002903fd86", tags:["钯催化","轴手性","不对称催化"], cats:["钯催化","不对称催化"]},
+  {ep:null, title:"钯在迁移，一锅给烯烃装上三种官能团", xhs:"高价钯双向重排！一步建三个手性中心", journal:"JACS", date:"2026-12-15", doi:"10.1021/jacs.6c21366", url:"https://www.xiaohongshu.com/explore/6b278491000000002501f53d", tags:["钯催化","链行走","不对称催化"], cats:["钯催化","不对称催化"]},
+  {ep:null, title:"改一个取代基，金催化关出两种生物碱骨架", xhs:"一条路线打通两大家族生物碱", journal:"Nature Communications", date:"2026-12-07", doi:"10.1038/s41467-026-79900-z", url:"https://www.xiaohongshu.com/explore/6b274570000000002a01256d", tags:["金催化","生物碱"], cats:[]},
+  {ep:null, title:"同类底物，稀土催化选关五元环还是六元环", xhs:"稀土催化新突破：二烯高选择性环化", journal:"Nature Communications", date:"2026-12-06", doi:"10.1038/s41467-026-80369-z", url:"https://www.xiaohongshu.com/explore/6b2745060000000014019c20", tags:["稀土催化","二烯","环化"], cats:[]},
+  {ep:null, title:"追逐链行走与 sp³ 成键中的「幽灵」：单烷基 Ni(II) 配合物", xhs:"只有5%产率，怎么证明镍走了？", journal:"Nature Catalysis", date:"2026-12-18", doi:"10.1038/s41929-026-01641-5", url:"https://www.xiaohongshu.com/explore/6b263d250000000009014cce", tags:["镍催化","链行走","机理"], cats:["镍催化"]},
+  {ep:null, title:"光驱动去消旋化", xhs:"一束蓝光，改变分子的左右手", journal:null, date:null, doi:null, url:"https://www.xiaohongshu.com/explore/6b26273c000000001003e3fa", tags:["光化学","去消旋化"], cats:[]},
+  {ep:null, title:"仿生肽链调控手性磷反应", xhs:"仿生肽链两把开关，分步控住手性磷反应！", journal:"Nature Chemistry", date:null, doi:"10.1038/s41557-025-02025-1", url:"https://www.xiaohongshu.com/explore/6b252766000000000d005299", tags:["磷手性","仿生催化"], cats:["磷手性"]},
+  {ep:null, title:"Nature 直接偶联 C–H 键，保留 Br/I/Bpin", xhs:"留住Br/I/Bpin！Nature直接偶联C-H键", journal:"Nature", date:null, doi:"10.1038/s41586-026-11391-w", url:"https://www.xiaohongshu.com/explore/6b2551dd0000000014023dfc", tags:["C–H官能团化","交叉偶联"], cats:[]},
+  {ep:null, title:"硼稳住烷基镁，镍催化不对称偶联", xhs:"硼稳住暴躁烷基镁，镍催化冲上97%ee", journal:"Nature Synthesis", date:null, doi:"10.1038/s44160-025-01107-3", url:"https://www.xiaohongshu.com/explore/6b253540000000002a00ccee", tags:["镍催化","不对称催化","交叉偶联"], cats:["镍催化","不对称催化"]}
 ];
 const CATS = ["全部","镍催化","钯催化","铜催化","磷手性","不对称催化"];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -344,13 +357,18 @@ function cardHTML(e){
     ? '<span class="badge">已发布</span>'
     : '<span class="badge wait">待发布 · ' + esc(e.schedule || "") + '</span>';
   const dateTxt = e.date ? "首次在线 " + e.date : "首次在线日期未记录";
+  const noTxt = e.ep ? "EP" + String(e.ep).padStart(2,"0") : "往期";
+  const journalTxt = e.journal ? '<span class="j">' + esc(e.journal) + '</span> · ' : "";
+  const doiTxt = e.doi
+    ? '<a class="doi" href="https://doi.org/' + esc(e.doi) + '" target="_blank" rel="noopener">DOI: ' + esc(e.doi) + '</a>'
+    : '<span class="doi">DOI 未记录</span>';
   return '<article class="ep">' +
-    '<div class="top"><span class="no">EP' + String(e.ep).padStart(2,"0") + '</span>' + badge + '</div>' +
+    '<div class="top"><span class="no">' + noTxt + '</span>' + badge + '</div>' +
     '<h3><a href="' + link + '" target="_blank" rel="noopener">' + esc(e.title) + '</a></h3>' +
     (e.xhs ? '<p class="xhs">小红书标题：' + esc(e.xhs) + '</p>' : '') +
-    '<p class="meta"><span class="j">' + esc(e.journal) + '</span> · ' + dateTxt + '</p>' +
+    '<p class="meta">' + journalTxt + dateTxt + '</p>' +
     '<div class="tags">' + e.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</div>' +
-    '<div class="foot"><a class="doi" href="https://doi.org/' + esc(e.doi) + '" target="_blank" rel="noopener">DOI: ' + esc(e.doi) + '</a>' +
+    '<div class="foot">' + doiTxt +
     '<a class="watch" href="' + link + '" target="_blank" rel="noopener">' + (published ? "在小红书观看 ↗" : "去账号主页 ↗") + '</a></div>' +
   '</article>';
 }
@@ -361,24 +379,31 @@ function render(animate){
   let list = EPISODES.filter(e => {
     if (activeCat !== "全部" && !e.cats.includes(activeCat)) return false;
     if (!q) return true;
-    const hay = [e.title, e.xhs, e.journal, e.doi, "ep" + e.ep, ...e.tags].join(" ").toLowerCase();
+    const hay = [e.title, e.xhs, e.journal || "", e.doi || "", e.ep ? "ep" + e.ep : "往期", ...e.tags].join(" ").toLowerCase();
     return q.split(/\s+/).every(w => hay.includes(w));
   });
+  const epKey = e => e.ep || 0;
   const byDate = dir => (a,b) => {
-    if (!a.date && !b.date) return b.ep - a.ep;
+    if (!a.date && !b.date) return epKey(b) - epKey(a);
     if (!a.date) return 1;            /* 未记录日期永远排在有日期之后 */
     if (!b.date) return -1;
-    return dir * (a.date < b.date ? -1 : a.date > b.date ? 1 : b.ep - a.ep);
+    return dir * (a.date < b.date ? -1 : a.date > b.date ? 1 : epKey(b) - epKey(a));
   };
-  if (sort === "ep-desc") list.sort((a,b) => b.ep - a.ep);
-  else if (sort === "ep-asc") list.sort((a,b) => a.ep - b.ep);
+  const byEp = dir => (a,b) => {
+    if (!a.ep && !b.ep) return (b.date || "") < (a.date || "") ? -1 : 1; /* 往期之间按日期新→旧 */
+    if (!a.ep) return 1;              /* 无编号往期排在编号期之后 */
+    if (!b.ep) return -1;
+    return dir * (a.ep - b.ep);
+  };
+  if (sort === "ep-desc") list.sort(byEp(-1));
+  else if (sort === "ep-asc") list.sort(byEp(1));
   else if (sort === "date-desc") list.sort(byDate(-1));
   else list.sort(byDate(1));
 
   const grid = $("#grid");
   grid.innerHTML = list.map(cardHTML).join("");
   $("#empty").style.display = list.length ? "none" : "block";
-  $("#count").textContent = "显示 " + list.length + " / " + EPISODES.length + " 期" +
+  $("#count").textContent = "显示 " + list.length + " / " + EPISODES.length + " 条" +
     (activeCat !== "全部" ? " · " + activeCat : "") + (q ? " · 搜索「" + $("#q").value.trim() + "」" : "");
   if (animate && !reduced){
     grid.querySelectorAll(".ep").forEach((el,i) => {
