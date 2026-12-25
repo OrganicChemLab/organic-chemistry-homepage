@@ -131,9 +131,93 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
   *,*::before,*::after{transition:none!important;animation:none!important}
   html.armed .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Wabi 式入场层（只借鉴设计语言，不复制文案/素材） ---------- */
+html.intro-lock,html.intro-lock body{overflow:hidden}
+html.intro-skip #intro{display:none!important}
+#intro{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:grab;
+  background:linear-gradient(180deg,#fffaf6 0%,#fdf3f1 46%,#f6f1f8 100%);
+  transition:opacity .75s var(--ease)}
+#intro:active{cursor:grabbing}
+#intro.leaving{opacity:0;pointer-events:none}
+#intro .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;will-change:transform,opacity}
+#intro .blob.b1{width:56vmax;height:56vmax;left:-18vmax;top:-24vmax;background:radial-gradient(circle,rgba(255,205,190,.55),rgba(255,205,190,0) 68%)}
+#intro .blob.b2{width:52vmax;height:52vmax;right:-20vmax;top:8vmax;background:radial-gradient(circle,rgba(190,205,255,.5),rgba(190,205,255,0) 68%)}
+#intro .blob.b3{width:44vmax;height:44vmax;left:22vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(205,240,225,.45),rgba(205,240,225,0) 68%)}
+.intro-slogan{position:absolute;left:0;right:0;top:24svh;text-align:center;padding:0 26px;pointer-events:none;will-change:transform,opacity,filter}
+.intro-slogan .eyebrow{color:#b07a63;margin-bottom:16px}
+.intro-slogan h2{font-size:clamp(38px,8.4vw,76px);line-height:1.14;font-weight:800;letter-spacing:-.01em;color:#2b2320;margin:0}
+.intro-slogan p{margin-top:18px;font-size:clamp(15px,2.6vw,19px);color:#8a7a72;font-weight:600}
+.intro-dome{position:absolute;left:50%;bottom:calc(min(380px,80vw) / -2);width:min(380px,80vw);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,0);will-change:transform;
+  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.16) 55%,rgba(235,240,255,.28));
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 18px 34px rgba(255,255,255,.75),inset 0 -26px 44px rgba(170,190,240,.28),
+    inset 14px 0 30px rgba(140,175,255,.20),inset -14px 0 30px rgba(255,165,205,.20),
+    0 -18px 60px rgba(190,180,230,.30)}
+.intro-dome::before{content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;opacity:.35;
+  background:conic-gradient(from 205deg,transparent 0deg,rgba(110,160,255,.55) 42deg,transparent 96deg,rgba(255,150,200,.5) 168deg,transparent 224deg,rgba(140,230,205,.4) 292deg,transparent 340deg);
+  filter:blur(7px);-webkit-mask:radial-gradient(closest-side,transparent 78%,#000 92%);mask:radial-gradient(closest-side,transparent 78%,#000 92%)}
+.intro-dome::after{content:"";position:absolute;left:16%;top:9%;width:42%;height:24%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-18deg)}
+#intro:not(.dragging):not(.finishing) .intro-dome{animation:domeBreath 3.6s ease-in-out infinite}
+@keyframes domeBreath{0%,100%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-50%,-7px) scale(1.018)}}
+.intro-hint{position:absolute;left:0;right:0;top:15%;text-align:center;color:#6d5c54;font-weight:700;font-size:16px;letter-spacing:.08em;pointer-events:none}
+.intro-hint .chev{display:block;margin:0 auto 8px;width:22px;height:22px;border-right:2.5px solid #a68a7c;border-bottom:2.5px solid #a68a7c;transform:rotate(-135deg);animation:chevFloat 1.9s ease-in-out infinite}
+@keyframes chevFloat{0%,100%{transform:rotate(-135deg) translate(0,0);opacity:.55}50%{transform:rotate(-135deg) translate(4px,4px);opacity:1}}
+.intro-ball-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12%;opacity:0;pointer-events:none;will-change:opacity,transform,filter}
+.intro-ball-title .t{font-size:clamp(25px,6vw,40px);font-weight:800;line-height:1.25;color:#33291f;letter-spacing:.01em}
+.intro-ball-title .s{margin-top:10px;font-size:13.5px;font-weight:700;letter-spacing:.22em;color:#9a7d6e}
+.intro-bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.intro-bubbles span{position:absolute;border-radius:50%;opacity:0;will-change:transform,opacity}
+.intro-skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2;font:inherit;font-size:14px;font-weight:600;
+  color:#8a7a72;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);border-radius:980px;padding:9px 18px;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.intro-skip:hover{color:#2b2320;background:rgba(255,255,255,.85)}
+@media (prefers-reduced-motion: reduce){#intro{display:none!important}}
 </style>
+<script>
+/* 入场层兜底（独立于主脚本）：同会话已看过 / 减少动效则不播；超时或主脚本异常自动移除，绝不卡页面 */
+(function(){
+  var skip = false;
+  try {
+    skip = sessionStorage.getItem("introSeen") === "1" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { skip = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  if (skip) { document.documentElement.classList.add("intro-skip"); return; }
+  document.documentElement.classList.add("intro-lock");
+  setTimeout(function(){
+    var el = document.getElementById("intro");
+    if (el && !el.dataset.active) {
+      el.classList.add("leaving");
+      document.documentElement.classList.remove("intro-lock");
+      document.dispatchEvent(new Event("intro-done"));
+      setTimeout(function(){ el.remove(); }, 850);
+    }
+  }, 12000);
+})();
+</script>
 </head>
 <body>
+<div id="intro" role="dialog" aria-label="入场动画，上滑进入主页">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="intro-slogan" id="introSlogan">
+    <p class="eyebrow">顶刊 · 不对称合成 · 金属有机催化</p>
+    <h2>顶刊有机化学，<br>一眼看懂。</h2>
+    <p>把最新顶刊论文，讲成看得懂的几分钟。</p>
+  </div>
+  <div class="intro-dome" id="introDome">
+    <div class="intro-hint" id="introHint"><span class="chev"></span>上滑进入</div>
+    <div class="intro-ball-title" id="introBallTitle">
+      <div class="t">有机顶刊<br>可视化速报</div>
+      <div class="s">ORGANIC CHEMISTRY</div>
+    </div>
+  </div>
+  <div class="intro-bubbles" id="introBubbles"></div>
+  <button class="intro-skip" id="introSkip" type="button">跳过</button>
+</div>
+
 
 <nav>
   <div class="in">
@@ -296,6 +380,158 @@ footer .wrap{border-top:1px solid var(--line);padding-top:26px;display:grid;gap:
 
 <script>
 "use strict";
+/* ===== Wabi 式入场：上滑液态玻璃圆顶 → 膨胀成球 → 分子气泡飘散 → 露出首屏 ===== */
+(function(){
+  var intro = document.getElementById("intro");
+  if (!intro || document.documentElement.classList.contains("intro-skip")) return;
+  var dome = document.getElementById("introDome"),
+      slogan = document.getElementById("introSlogan"),
+      hint = document.getElementById("introHint"),
+      ballTitle = document.getElementById("introBallTitle"),
+      bubblesBox = document.getElementById("introBubbles"),
+      skipBtn = document.getElementById("introSkip");
+  var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
+  var smooth = function(p,a,b){ var t = clamp((p-a)/(b-a),0,1); return t*t*(3-2*t); };
+  var easeOut = function(t){ return 1 - Math.pow(1-t,3); };
+  var p = 0, target = 0, raf = null, state = "idle"; /* idle|drag|spring|finish|done */
+  var startY = 0, startP = 0, lastY = 0, lastT = 0, velocity = 0, moved = 0;
+
+  function apply(){
+    var vh = window.innerHeight;
+    var rise = p * vh * 0.46;
+    var scale = 1 + p * 0.34;
+    if (state === "finish") { /* 球缩小上移定格 */
+      var f = finishT;
+      rise += f * vh * 0.16;
+      scale *= 1 - f * 0.42;
+    }
+    dome.style.transform = "translate(-50%," + (-rise) + "px) scale(" + scale + ")";
+    dome.style.setProperty("--glow", p);
+    dome.style.boxShadow =
+      "inset 0 18px 34px rgba(255,255,255,.75),inset 0 -26px 44px rgba(170,190,240," + (.28+p*.2) + ")," +
+      "inset 14px 0 30px rgba(140,175,255," + (.2+p*.35) + "),inset -14px 0 30px rgba(255,165,205," + (.2+p*.35) + ")," +
+      "0 -18px " + (60+p*70) + "px rgba(170,165,235," + (.3+p*.3) + ")";
+    var so = 1 - smooth(p, 0, .55);
+    slogan.style.opacity = so;
+    slogan.style.transform = "translateY(" + (-p*70) + "px) scale(" + (1-p*.04) + ")";
+    slogan.style.filter = "blur(" + (p*7) + "px)";
+    hint.style.opacity = 1 - smooth(p, .02, .3);
+    var bt = smooth(p, .32, .85);
+    ballTitle.style.opacity = bt;
+    ballTitle.style.transform = "scale(" + (.8 + bt*.2) + ")";
+    ballTitle.style.filter = "blur(" + ((1-bt)*9) + "px)";
+    ballTitle.style.letterSpacing = ((1-bt)*.06) + "em";
+  }
+  function loop(){
+    raf = null;
+    p += (target - p) * 0.22;
+    if (Math.abs(target - p) < 0.0006) p = target;
+    apply();
+    if (p !== target) raf = requestAnimationFrame(loop);
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(loop); }
+
+  var finishT = 0;
+  function burstBubbles(){
+    var colors = ["rgba(120,165,230,.55)","rgba(150,210,200,.55)","rgba(245,190,160,.6)",
+                  "rgba(190,175,235,.55)","rgba(160,220,190,.5)","rgba(240,175,200,.5)"];
+    var rect = dome.getBoundingClientRect();
+    var cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    for (var i = 0; i < 30; i++){
+      var s = document.createElement("span");
+      var size = 4 + Math.random()*13;
+      var ring = Math.random() < .38; /* 原子环感气泡 */
+      s.style.width = s.style.height = size + "px";
+      s.style.left = cx + "px"; s.style.top = cy + "px";
+      if (ring) { s.style.border = "1.6px solid " + colors[i % colors.length]; s.style.background = "rgba(255,255,255,.25)"; }
+      else s.style.background = colors[i % colors.length];
+      bubblesBox.appendChild(s);
+      var ang = Math.random()*Math.PI*2, dist = 60 + Math.random()*230;
+      var dx = Math.cos(ang)*dist, dy = Math.sin(ang)*dist*.55 - 130 - Math.random()*190;
+      var dur = 1150 + Math.random()*850;
+      s.animate([
+        { transform:"translate(-50%,-50%) scale(.4)", opacity:0 },
+        { transform:"translate(calc(-50% + "+dx*.55+"px),calc(-50% + "+dy*.55+"px)) scale(1)", opacity:.95, offset:.28 },
+        { transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale("+(.75+Math.random()*.5)+")", opacity:0 }
+      ], { duration:dur, easing:"cubic-bezier(.22,.61,.36,1)", delay:Math.random()*160, fill:"forwards" });
+    }
+  }
+  function done(){
+    if (state === "done") return;
+    state = "done";
+    try { sessionStorage.setItem("introSeen","1"); } catch(e){}
+    intro.classList.add("leaving");
+    document.documentElement.classList.remove("intro-lock");
+    document.dispatchEvent(new Event("intro-done"));
+    setTimeout(function(){ intro.remove(); }, 850);
+  }
+  function finish(){
+    if (state === "finish" || state === "done") return;
+    state = "finish";
+    intro.dataset.active = "1";
+    intro.classList.add("finishing");
+    var from = p, t0 = performance.now(), dur = 520;
+    (function step(t){
+      var k = clamp((t - t0)/dur, 0, 1);
+      p = target = from + (1 - from) * easeOut(k);
+      finishT = smooth(k, .35, 1);
+      apply();
+      if (k < 1) requestAnimationFrame(step);
+      else {
+        burstBubbles();
+        setTimeout(done, 820);
+      }
+    })(t0);
+  }
+  function springBack(){
+    state = "spring";
+    var from = p, t0 = performance.now(), dur = 620;
+    (function step(t){
+      if (state !== "spring") return;
+      var k = clamp((t - t0)/dur, 0, 1);
+      var e = 1 - Math.pow(1-k, 3) + Math.sin(k*Math.PI) * .06 * (1-k); /* 轻微弹性 */
+      p = target = from * (1 - e);
+      apply();
+      if (k < 1) requestAnimationFrame(step);
+      else { p = target = 0; state = "idle"; intro.classList.remove("dragging"); delete intro.dataset.active; apply(); }
+    })(t0);
+  }
+
+  intro.addEventListener("pointerdown", function(e){
+    if (state === "finish" || state === "done") return;
+    state = "drag"; intro.dataset.active = "1";
+    intro.classList.add("dragging");
+    startY = lastY = e.clientY; startP = p; moved = 0;
+    lastT = performance.now(); velocity = 0;
+    try { intro.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  intro.addEventListener("pointermove", function(e){
+    if (state !== "drag") return;
+    var dy = startY - e.clientY;
+    moved = Math.max(moved, Math.abs(dy));
+    var now = performance.now();
+    if (now > lastT) velocity = (lastY - e.clientY) / (now - lastT); /* px/ms，上滑为正 */
+    lastY = e.clientY; lastT = now;
+    target = clamp(startP + dy / (window.innerHeight * 0.42), 0, 1);
+    kick();
+  });
+  function release(e){
+    if (state !== "drag") return;
+    if (moved < 9 && e.target.closest && (e.target.closest("#introDome") || e.target === intro)) { finish(); return; }
+    if (target > 0.42 || velocity > 0.55) finish();
+    else springBack();
+  }
+  intro.addEventListener("pointerup", release);
+  intro.addEventListener("pointercancel", function(){ if (state === "drag") springBack(); });
+  skipBtn.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  skipBtn.addEventListener("click", function(e){ e.stopPropagation(); finish(); });
+  intro.addEventListener("wheel", function(e){ if (e.deltaY > 4) finish(); }, {passive:true});
+  document.addEventListener("keydown", function(){ if (state !== "done") finish(); });
+  apply();
+})();
+</script>
+<script>
+"use strict";
 /* ===== 目录数据：更新时只改这里 =====
    ep 期号（无编号往期填 null，卡片显示「往期」）/ title 主标题 / xhs 小红书标题（可空）/ journal 期刊
    date 首次在线日期 YYYY-MM-DD，未记录填 null
@@ -436,8 +672,18 @@ render(false);
 $("#statTotal").dataset.count = EPISODES.length;
 $("#statPublished").dataset.count = EPISODES.filter(e => e.url).length;
 
-/* reveal on scroll, with hard fallback so nothing stays blank */
+/* reveal on scroll, with hard fallback so nothing stays blank；入场层在时等它结束再 arm，首屏顺势入场 */
 (function(){
+  if (document.documentElement.classList.contains("intro-lock")) {
+    let started = false;
+    const go = () => { if (!started) { started = true; revealInit(); countInit(); } };
+    document.addEventListener("intro-done", go, {once:true});
+    setTimeout(go, 4000); /* 兜底：入场异常也不挡首屏 */
+    return;
+  }
+  revealInit(); countInit();
+})();
+function revealInit(){
   const els = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) return; /* stays visible */
   document.documentElement.classList.add("armed");
@@ -446,7 +692,7 @@ $("#statPublished").dataset.count = EPISODES.filter(e => e.url).length;
   }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
   els.forEach(el => io.observe(el));
   setTimeout(() => els.forEach(el => el.classList.add("in")), 3000); /* 兜底显现 */
-})();
+}
 
 /* hero parallax + count-up */
 (function(){
@@ -462,6 +708,8 @@ $("#statPublished").dataset.count = EPISODES.filter(e => e.url).length;
       });
     }, {passive:true});
   }
+})();
+function countInit(){
   document.querySelectorAll("[data-count]").forEach(el => {
     const target = +el.dataset.count;
     if (reduced) { el.textContent = target; return; }
@@ -473,7 +721,7 @@ $("#statPublished").dataset.count = EPISODES.filter(e => e.url).length;
     };
     requestAnimationFrame(step);
   });
-})();
+}
 
 /* copy WeChat Channels account name */
 $("#copyName").addEventListener("click", async () => {
